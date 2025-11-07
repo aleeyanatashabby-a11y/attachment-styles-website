@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding Attachment Styles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL DESIGN ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #fdfaf7;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a7c7b7, #d8b5a5);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #6a8f83;
+      font-family: 'Playfair Display', serif;
+      border-left: 5px solid #d8b5a5;
+      padding-left: 10px;
+    }
+
+    p {
+      line-height: 1.7;
+      color: #444;
+    }
+
+    img {
+      width: 100%;
+      max-width: 550px;
+      display: block;
+      margin: 20px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      object-fit: contain;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #a7c7b7;
+      color: white;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+
+    /* ===== RESPONSIVE MENU ===== */
+    #menu-toggle {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      nav ul { display: none; flex-direction: column; }
+      #menu-toggle {
+        display: inline-block;
+        background: white;
+        color: #6a8f83;
+        border: none;
+        font-size: 18px;
+        margin-top: 10px;
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+    }
+
+    /* ===== CARD STYLING ===== */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding-bottom: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #6a8f83;
+      margin-top: 10px;
+      font-size: 1.2em;
+    }
+
+    .card a {
+      color: #d8b5a5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ===== QUIZ ===== */
+    select, button {
+      padding: 7px;
+      margin-top: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #6a8f83;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      padding: 10px 15px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #85b0a0;
+    }
+
+    #result {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #6a8f83;
+      background: #f1f8f6;
+      padding: 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .back-btn {
+      background: #d8b5a5;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Understanding Attachment Styles</h1>
+    <nav>
+      <button id="menu-toggle">☰ Menu</button>
+      <ul id="nav-links">
+        <li><a data-target="home">Home</a></li>
+        <li><a data-target="types">Types</a></li>
+        <li><a data-target="quiz">Self-Assessment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HOME PAGE ===== -->
+    <section id="home" class="active">
+      <h2>Welcome</h2>
+      <p>Our attachment style influences how we form emotional bonds and respond to closeness. This website will help you explore the four main types of attachment styles, understand their traits, and discover your own through a simple self-assessment quiz.</p>
+      <img src="https://wellness.mcmaster.ca/app/uploads/2022/07/Attachment-Styles-2-1-768x400.jpg" alt="Types of attachment styles">
+      <p>Navigate through the sections above to learn more about attachment patterns and how they shape human relationships.</p>
+    </section>
+
+    <!-- ===== TYPES PAGE ===== -->
+    <section id="types">
+      <h2>Main Types of Attachment Styles</h2>
+      <p>Attachment styles define how people relate to others emotionally, particularly in close relationships. There are four key types:</p>
+
+      <div class="card-container">
+        <div class="card">
+          <img src="https://www.simplypsychology.org/wp-content/uploads/secure-attachment-1024x896.jpg" alt="Secure Attachment">
+          <div class="card-content">
+            <h3>Secure Attachment</h3>
+            <p>Comfortable with closeness, trusting, and confident in relationships.</p>
+            <a data-target="secure">Learn More →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://www.simplypsychology.org/wp-content/uploads/anxious-attachment-in-adult-relationships-1-2.jpg" alt="Anxious Attachment">
+          <div class="card-content">
+            <h3>Anxious Attachment</h3>
+            <p>Craves closeness and worries about being unloved or abandoned.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://www.simplypsychology.org/wp-content/uploads/Signs-of-fearful-avoidant-attachment-1.jpg" alt="Avoidant Attachment">
+          <div class="card-content">
+            <h3>Avoidant Attachment</h3>
+            <p>Values independence, avoids emotional closeness, and hides feelings.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://lindsaybraman.com/wp-content/uploads/2020/08/lindsaybraman-disorganized-attachment-video.gif.gif" alt="Disorganized Attachment">
+          <div class="card-content">
+            <h3>Disorganized Attachment</h3>
+            <p>Struggles with mixed emotions, wanting closeness yet fearing rejection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUBPAGE: SECURE ATTACHMENT ===== -->
+    <section id="secure">
+  <h2>Secure Attachment</h2>
+  <p>Individuals with a <strong>secure attachment style</strong> are comfortable with both closeness and independence. They trust others, communicate openly, and maintain emotional balance in relationships. This style often develops through consistent love and care during childhood, where caregivers were emotionally available and supportive.</p>
+  
+  <img src="https://assets-global.website-files.com/5f903cbab2ae71f26cf02400/603f5f67ac2e0eac1a89af4d_Blog-_-Thumbnail-_-Attachment-Theory-_-1200x900-1.jpeg" alt="Happy family representing secure attachment">
+  
+  <div style="background:#f8f6f3; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.05); margin-top:20px;">
+    <h3 style="color:#6a8f83; font-family:'Playfair Display', serif;">💚 Key Traits</h3>
+    <ul style="line-height:1.8; color:#444; margin-left:20px;">
+      <li>Feels safe expressing emotions and needs.</li>
+      <li>Trusts easily and builds stable, respectful connections.</li>
+      <li>Balances closeness with personal independence.</li>
+      <li>Handles conflicts calmly and seeks healthy solutions.</li>
+      <li>Maintains a strong sense of self-worth.</li>
+    </ul>
+  </div>
+
+  <div style="background:#f1f8f6; padding:20px; border-radius:15px; margin-top:20px;">
+    <h3 style="color:#6a8f83; font-family:'Playfair Display', serif;">🌱 How It Forms</h3>
+    <p>Secure attachment usually begins in childhood, when caregivers consistently meet emotional needs. When a child is comforted, listened to, and encouraged to explore safely, they learn that the world is trustworthy and relationships can be safe places.</p>
+  </div>
+
+  <div style="background:#fef6f3; padding:20px; border-radius:15px; margin-top:20px;">
+    <h3 style="color:#6a8f83; font-family:'Playfair Display', serif;">❤️ In Relationships</h3>
+    <p>As adults, securely attached individuals enjoy closeness without fear, support their partners emotionally, and allow room for independence. They approach love with trust, stability, and empathy — forming connections that feel both free and secure.</p>
+  </div>
+
+  <button class="back-btn" onclick="goBackTo('types')">← Back to Types</button>
+</section>
+
+    <!-- ===== QUIZ PAGE ===== -->
+    <section id="quiz">
+      <h2>Attachment Style Self-Assessment</h2>
+      <p>Answer these short questions to discover your attachment tendency.</p>
+
+      <form id="quiz-form">
+        <label>1. I find it easy to get close to others.<br>
+          <select>
+            <option value="secure">Agree</option>
+            <option value="anxious">Somewhat</option>
+            <option value="avoidant">Disagree</option>
+          </select>
+        </label><br><br>
+
+        <label>2. I worry my partner doesn’t love me enough.<br>
+          <select>
+            <option value="secure">Disagree</option>
+            <option value="anxious">Agree</option>
+            <option value="avoidant">Somewhat</option>
+          </select>
+        </label><br><br>
+
+        <label>3. I prefer not to depend on others too much.<br>
+          <select>
+            <option value="secure">Disagree</option>
+            <option value="anxious">Somewhat</option>
+            <option value="avoidant">Agree</option>
+          </select>
+        </label><br><br>
+
+        <button type="button" onclick="showResult()">See Result</button>
+      </form>
+
+      <p id="result"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Attachment Awareness Project | Designed by Aleeya</p>
+  </footer>
+
+  <script>
+    // ===== MENU TOGGLE =====
+    const menuButton = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuButton) {
+      menuButton.addEventListener('click', () => {
+        navLinks.style.display = navLinks.style.display === 'block' ? 'none' : 'block';
+      });
+    }
+
+    // ===== PAGE SWITCHING =====
+    const navItems = document.querySelectorAll('[data-target]');
+    const sections = document.querySelectorAll('main section');
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const targetId = item.getAttribute('data-target');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.innerWidth < 700) navLinks.style.display = 'none';
+      });
+    });
+
+    function goBackTo(page) {
+      sections.forEach(sec => sec.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== QUIZ LOGIC =====
+    function showResult() {
+      const selects = document.querySelectorAll('#quiz-form select');
+      let score = { secure: 0, anxious: 0, avoidant: 0 };
+
+      selects.forEach(sel => { score[sel.value]++; });
+
+      let highest = Object.keys(score).reduce((a, b) => score[a] > score[b] ? a : b);
+      const result = document.getElementById('result');
+
+      if (highest === 'secure') {
+        result.textContent = "✅ You tend to have a Secure Attachment — confident, trusting, and balanced in relationships.";
+      } else if (highest === 'anxious') {
+        result.textContent = "💛 You may have Anxious Attachment — craving reassurance and closeness in relationships.";
+      } else {
+        result.textContent = "💙 You may have Avoidant Attachment — valuing independence and emotional distance.";
+      }
+    }
+  </script>
+</body>
+</html> 
